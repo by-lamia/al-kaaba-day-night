@@ -4,7 +4,7 @@ An interactive 3D scene of the Kaaba and Masjid al-Haram that runs in any web br
 
 It is built with plain HTML, CSS and JavaScript on a single `<canvas>`. There is no 3D engine and no library: every wall, minaret, pilgrim and shadow is projected from 3D to 2D by my own maths.
 
-**Live demo:** `https://by-lamia.github.io/al-kaaba-day-night/` (after GitHub Pages is turned on, see below)
+**Live demo:** `https://by-lamia.github.io/al-kaaba-day-night/`
 
 | Daylight | Night |
 |---|---|
@@ -57,6 +57,28 @@ It also works on phones: drag with one finger to look around.
 4. After a minute, the site is live at `https://<your-username>.github.io/al-kaaba-day-night/`.
 
 ---
+
+## Project structure
+
+```
+al-kaaba-day-night/
+├── index.html          page layout: header, scene, controls, tracker
+├── css/
+│   └── style.css       colours, day and night themes, title animation, layout
+├── js/
+│   ├── core.js         canvas setup, colour mixing, day/night blend, drawing helpers
+│   ├── camera.js       scene data (stars, clouds, pilgrims), 3D projection, "behind the Kaaba" test
+│   ├── environment.js  sky, sun, moon, clouds, pigeons, minarets, colonnades, Mataf floor
+│   ├── kaaba.js        Hijr Ismail, Maqam Ibrahim and the Kaaba with all its details
+│   ├── pilgrims.js     walking pilgrims, hijab and abaya, raised hand, Lamia
+│   └── main.js         drawing order, tawaf tracker, title intro, controls, animation loop
+├── assets/
+│   ├── day.png
+│   └── night.png
+└── README.md
+```
+
+The scripts load in this order and share the same scope, so the project still runs by simply opening `index.html`, with no build step and no server.
 
 ## How I built it
 
